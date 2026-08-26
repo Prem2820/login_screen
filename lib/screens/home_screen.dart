@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'login_screen.dart';
+import 'report_screen.dart'; // Needed to navigate to the Report screen
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -43,10 +44,35 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: const Center(
-        child: Text(
-          'Welcome! You are logged in.',
-          style: TextStyle(fontSize: 20),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Welcome! You are logged in.',
+              style: TextStyle(fontSize: 20),
+            ),
+            const SizedBox(height: 30),
+
+            // ---------- NEW: NAVIGATE TO REPORT SCREEN ----------
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ReportScreen()),
+                  // Regular push (not pushReplacement) — the user SHOULD be able
+                  // to press back from Report screen and return to Home.
+                );
+              },
+              icon: const Icon(Icons.camera_alt),
+              label: const Text('Report an Issue'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
+              ),
+            ),
+          ],
         ),
       ),
     );
